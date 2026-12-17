@@ -237,3 +237,12 @@ main .content h2.navy-h{color:var(--navy)}
 .navy-band{flex-direction:column}
 .navy-band .band-img{margin:0 auto}
 }
+
+/* ===== Fix pass 4 (round-4 QA) ===== */
+/* Contact info column: live Oxygen icon-box layout — icon in a left column
+   spanning the heading + value lines, heading/value stacked at right.
+   Icon rendered sizes match live: smartphone 35x67, envelope 45x35. */
+.contact-info .ci-box{display:flex;align-items:center;gap:14px;margin:20px 0 6px}
+.contact-info .ci-box .ci-icon{flex:none;display:flex}
+.contact-info .ci-box .ci-text h3{margin:0 0 4px}
+.contact-info .ci-box .ci-text p{margin:0}
