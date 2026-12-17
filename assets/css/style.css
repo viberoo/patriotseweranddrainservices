@@ -259,3 +259,20 @@ main .content h2.navy-h{color:var(--navy)}
 .home-hero .hero-wash{position:absolute;inset:0;background-color:rgba(209,209,209,.65);z-index:1}
 .home-hero .hero-center{position:relative;z-index:2}
 @media (prefers-reduced-motion: reduce){.home-hero .hero-video{display:none}}
+
+/* ===== Reviews implementation (2026-12-17): real Google reviews, homepage =====
+   New section between the FAQ teaser (light #ebeef7) and the navy CTA band:
+   white section, red centred Oswald heading like Why Choose, white cards with
+   the svc-card shadow, red stars, navy Oswald first names, plain attribution. */
+.home-reviews{background:#fff;padding:52px 0 58px}
+.home-reviews h2{color:var(--red);text-align:center;font-size:38px;margin:0 0 30px}
+.review-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-flow:dense;gap:22px}
+.review-card{background:#fff;border:1px solid #dfe3f2;box-shadow:0 4px 14px rgba(45,57,125,.10);padding:24px 22px;margin:0}
+.review-card.span2{grid-column:span 2}
+.review-card.span3{grid-column:span 3}
+.review-stars{color:var(--red);font-size:19px;letter-spacing:3px;line-height:1;margin:0 0 12px}
+.review-card blockquote{margin:0 0 14px}
+.review-card blockquote p{margin:0}
+.review-name{font-family:'Oswald';text-transform:uppercase;color:var(--navy);font-weight:600;font-size:18px;margin:0}
+.review-source{color:#6a7186;font-size:.85rem;margin:2px 0 0}
+@media(max-width:900px){.review-grid{grid-template-columns:1fr}.review-card.span2,.review-card.span3{grid-column:auto}}
