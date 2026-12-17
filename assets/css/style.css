@@ -215,3 +215,25 @@ main .content .contact-info h3{color:var(--red);border-left:none;padding-left:0}
 .navy-band{padding:26px 20px}
 .two-col.rev{grid-template-columns:1fr}.two-col.rev>div{order:1}.two-col.rev>.col-img{order:2}
 .contact-sec .contact-grid{padding-left:20px;padding-right:20px}}
+
+/* ===== Fix pass 3 (round-3 QA) ===== */
+/* 1. Quality Plumbing: navy panel runs flush to the RIGHT edge like live
+   (live #section-110-23 inner wrap: max-width 100%, padding-right 0,
+   justify-content flex-end). The grid keeps the wrap's left inset so the
+   overlapping team photo stays where it was; only the right side opens up. */
+.quality-grid{max-width:none;width:100%;margin:0;padding-right:0;padding-left:max(40px,calc((100% - 1120px)/2 + 40px))}
+/* 2. Water-heater BEST band: explicit flex row - tankless photo LEFT, text RIGHT */
+.navy-band{display:flex;align-items:center;gap:30px}
+.navy-band .band-img{float:none;flex:none;margin:0}
+.navy-band .band-text{flex:1;min-width:0}
+.navy-band .band-text h2{margin-top:0}
+/* 4. Contact: large outline icons sit on the heading baseline; Address not red */
+.contact-info h3 .ci-icon{vertical-align:-11px;margin-right:10px}
+main .content .contact-info h3.ci-plain{color:var(--navy)}
+/* 5. About: navy section heading (live #headline-42-34 is #2d397d) */
+main .content h2.navy-h{color:var(--navy)}
+@media(max-width:900px){
+.quality-grid{padding-left:20px;padding-right:20px}
+.navy-band{flex-direction:column}
+.navy-band .band-img{margin:0 auto}
+}

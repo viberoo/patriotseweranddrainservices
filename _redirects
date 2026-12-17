@@ -7,3 +7,7 @@
 /author/* / 301
 /author/ / 301
 /author / 301
+# Old placeholder URL (live /plumbing-services/drain-cleaning/ 301s to it today):
+# land it on the real new service page after cutover.
+/drain-cleaning /plumbing-services/drain-cleaning/ 301
+/drain-cleaning/ /plumbing-services/drain-cleaning/ 301
