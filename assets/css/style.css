@@ -276,3 +276,8 @@ main .content h2.navy-h{color:var(--navy)}
 .review-name{font-family:'Oswald';text-transform:uppercase;color:var(--navy);font-weight:600;font-size:18px;margin:0}
 .review-source{color:#6a7186;font-size:.85rem;margin:2px 0 0}
 @media(max-width:900px){.review-grid{grid-template-columns:1fr}.review-card.span2,.review-card.span3{grid-column:auto}}
+
+/* Reviews consolidation (2026-12-17): inner pages link to the homepage reviews */
+.reviews-link{text-align:center;font-size:19px;margin:0}
+.reviews-link .review-stars{display:inline-block;margin:0 6px 0 0}
+.reviews-link a{font-weight:600}
