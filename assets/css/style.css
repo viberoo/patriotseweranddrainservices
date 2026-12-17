@@ -281,3 +281,10 @@ main .content h2.navy-h{color:var(--navy)}
 .reviews-link{text-align:center;font-size:19px;margin:0}
 .reviews-link .review-stars{display:inline-block;margin:0 6px 0 0}
 .reviews-link a{font-weight:600}
+
+/* Service Area page (2026-12-17): communities list, 3 columns on desktop */
+.area-list{list-style:none;margin:6px 0 18px;padding:0;columns:3;column-gap:40px}
+.area-list li{padding:7px 0;border-bottom:1px solid #dfe3f2;font-weight:600;color:var(--navy);break-inside:avoid}
+.area-list a{color:var(--navy);text-decoration:none}
+.area-list a:hover{color:var(--red);text-decoration:underline}
+@media(max-width:900px){.area-list{columns:1}}
