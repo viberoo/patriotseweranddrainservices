@@ -288,3 +288,50 @@ main .content h2.navy-h{color:var(--navy)}
 .area-list a{color:var(--navy);text-decoration:none}
 .area-list a:hover{color:var(--red);text-decoration:underline}
 @media(max-width:900px){.area-list{columns:1}}
+
+/* ===== Subtle 3D buttons/CTAs (2026-12-17) =====
+   CSS only — no markup, copy, size or layout changes (all depth comes from
+   background-image gradients + box-shadow; transforms don't affect layout).
+   Applied ONLY to true CTA elements: .btn-red (red buttons incl. hero and
+   CTA-band), .callbtn (header CALL NOW!), .hf-submit (form submit pill) and
+   .btn-white. Cards, nav links and body links are untouched.
+   Every red shade is derived ONLY from the logo red #ed1c24: top stop
+   lightened 14% toward white = #f03c43, bottom stop darkened 8% = #da1a21,
+   bottom edge darkened 25% = #b2151b. Hover keeps the existing blue
+   (#506bb7) with its own derived stops: #6880c1 / #4a62a8 / edge #3c5089.
+   Drop shadows are navy-tinted (rgba(45,57,125,…)), matching the palette. */
+.btn-red,.callbtn,.hf-submit{
+  background-image:linear-gradient(180deg,#f03c43 0%,#ed1c24 55%,#da1a21 100%);
+  box-shadow:inset 0 -3px 0 #b2151b,inset 0 1px 0 rgba(255,255,255,.28),0 2px 5px rgba(45,57,125,.28);
+  transition:transform .15s ease,box-shadow .15s ease}
+.btn-white{
+  background-image:linear-gradient(180deg,#ffffff 0%,#eef0f8 55%,#e0e4f2 100%);
+  box-shadow:inset 0 -3px 0 #c2c9de,inset 0 1px 0 rgba(255,255,255,.9),0 2px 5px rgba(45,57,125,.22);
+  transition:transform .15s ease,box-shadow .15s ease}
+.btn-red:hover,.callbtn:hover,.hf-submit:hover{
+  background-color:#506bb7;
+  background-image:linear-gradient(180deg,#6880c1 0%,#506bb7 55%,#4a62a8 100%);
+  box-shadow:inset 0 -3px 0 #3c5089,inset 0 1px 0 rgba(255,255,255,.28),0 4px 9px rgba(45,57,125,.34);
+  transform:translateY(-1px)}
+.btn-white:hover{
+  background-image:linear-gradient(180deg,#fbfbfe 0%,#e9ecf6 55%,#dbe0f0 100%);
+  box-shadow:inset 0 -3px 0 #b6bed6,inset 0 1px 0 rgba(255,255,255,.9),0 4px 9px rgba(45,57,125,.28);
+  transform:translateY(-1px)}
+.btn-red:active,.callbtn:active,.hf-submit:active{
+  transform:translateY(1px);
+  box-shadow:inset 0 -1px 0 #b2151b,inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(45,57,125,.25)}
+.btn-white:active{
+  transform:translateY(1px);
+  box-shadow:inset 0 -1px 0 #c2c9de,inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(45,57,125,.2)}
+/* .callbtn is an inline <a> in a nav <li>, so its hover/press lift is
+   applied to the <li> (transforms don't apply to inline boxes, and this
+   keeps the anchor's own box — and the header layout — pixel-identical). */
+ul.nav>li:has(>a.callbtn){transition:transform .15s ease}
+ul.nav>li:has(>a.callbtn:hover){transform:translateY(-1px)}
+ul.nav>li:has(>a.callbtn:active){transform:translateY(1px)}
+.callbtn:hover,.callbtn:active{transform:none}
+@media (prefers-reduced-motion: reduce){
+  .btn-red,.btn-white,.callbtn,.hf-submit,ul.nav>li:has(>a.callbtn){transition:none}
+  .btn-red:hover,.btn-white:hover,.callbtn:hover,.hf-submit:hover,
+  .btn-red:active,.btn-white:active,.callbtn:active,.hf-submit:active,
+  ul.nav>li:has(>a.callbtn:hover),ul.nav>li:has(>a.callbtn:active){transform:none}}
