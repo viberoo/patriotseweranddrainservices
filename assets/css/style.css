@@ -1,17 +1,22 @@
-
 /* Patriot Sewer & Drain — static replication of the live Oxygen design.
-   Mined from the live site's Oxygen CSS (/wp-content/uploads/oxygen/css/universal.css, 16.css, 23.css):
-   palette navy #2d397d, blue #506bb7, red #ed1c24, light #ebeef7; fonts Inter (body) + Oswald (headings/nav);
-   content wrap 1120px; inner hero headline Oswald 40-45px; blue band #506bb7; footer navy #2d397d; black copyright bar. */
-:root{--navy:#2d397d;--blue:#506bb7;--red:#ed1c24;--light:#ebeef7;--ink:#22293a;--grey:#ececec}
+   FIX PASS 2026-12-17 (per VISUAL-QA): live template fidelity — light-grey footer,
+   rectangular red buttons, per-page grey heroes with breadcrumbs, RED sub-headings,
+   contained images. Palette from live Oxygen CSS: navy #2d397d, blue #506bb7,
+   red #ed1c24, light #ebeef7; fonts Inter (body) + Oswald (headings/nav); wrap 1120px. */
+:root{--navy:#2d397d;--blue:#506bb7;--red:#ed1c24;--light:#ebeef7;--ink:#22293a;--grey:#f2f2f2;--herogrey:#969ca6}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Inter',Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:'Oswald',Arial,sans-serif;color:var(--navy);text-transform:uppercase;line-height:1.2}
+h1,h2,h3,h4{font-family:'Oswald',Arial,sans-serif;color:var(--navy);text-transform:uppercase;line-height:1.25}
 a{color:var(--blue)}img{max-width:100%}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1120px;margin:0 auto;padding-left:40px;padding-right:40px}
+/* top bar + header (live) */
 .topbar{background:var(--navy);color:#fff;font-size:.9rem}
-.topbar-in{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .topbar a{color:#fff;text-decoration:none;font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.fb-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff}
+.fb-icon:hover{background:var(--red)}
 .site-header{background:#fff}
 .navwrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .logo img{height:78px;width:auto}
@@ -24,51 +29,122 @@ ul.nav .has-drop:hover .drop,ul.nav .has-drop:focus-within .drop{display:block}
 ul.nav .drop li{padding:5px 6px}
 ul.nav .drop a{font-family:'Oswald';font-size:15px;font-weight:500;text-transform:uppercase;color:var(--blue);text-decoration:none}
 ul.nav .drop a:hover{color:var(--navy)}
-.callbtn{background:var(--red);color:#fff!important;padding:10px 22px;border-radius:999px;border-bottom:none!important}
+.callbtn{background:var(--red);color:#fff!important;padding:10px 20px;border-radius:0;border-bottom:none!important}
 .callbtn:hover{background:var(--blue)}
-.hero{position:relative;background:var(--navy);color:#fff;text-align:center;overflow:hidden}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
-.hero-in{position:relative;max-width:1120px;margin:0 auto;padding:110px 40px 90px}
-.hero h1{color:#fff;font-size:45px;font-weight:600;margin:0 auto 14px;max-width:920px}
-.hero-sub{font-family:'Oswald';text-transform:uppercase;letter-spacing:1px;font-size:18px;margin:0 0 22px}
-.btn-red,.btn-white{display:inline-block;font-family:'Oswald';text-transform:uppercase;font-weight:600;padding:13px 30px;border-radius:999px;text-decoration:none;margin:4px}
+/* buttons — rectangular like live (form submit stays a pill, as on live) */
+.btn-red,.btn-white{display:inline-block;font-family:'Oswald';text-transform:uppercase;font-weight:600;padding:13px 30px;border-radius:0;text-decoration:none;margin:4px}
 .btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--blue)}
 .btn-white{background:#fff;color:var(--navy)}.btn-white:hover{background:var(--light)}
-.blueband{background:var(--blue);color:#fff;text-align:center}
-.blueband p{margin:0;padding-top:15px;padding-bottom:15px;font-size:17px}
-.blueband a{color:#fff;font-weight:700}
+/* inner-page hero — live flat grey banner, breadcrumb, left-aligned white H1 */
+.page-hero{background:var(--herogrey);padding:56px 0 62px}
+.page-hero .crumbs{margin:0 0 10px;color:#fff;font-size:.95rem}
+.page-hero .crumbs a{color:#fff;text-decoration:none}
+.page-hero .crumbs a:hover{text-decoration:underline}
+.page-hero h1{color:#fff;font-size:52px;font-weight:600;margin:0;text-align:left}
+/* homepage hero — static flag frame from the site's own hero video */
+.home-hero{background:url('/assets/img/hero-flag.jpg') center/cover no-repeat;padding:64px 0 70px;text-align:center}
+.hero-center{display:flex;flex-direction:column;align-items:center}
+.hero-logo{height:170px;width:auto;max-width:90%}
+.hero-kicker{font-family:'Oswald';text-transform:uppercase;font-weight:600;letter-spacing:1px;color:var(--navy);font-size:20px;margin:20px 0 4px;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.home-hero h1{color:var(--navy);font-size:44px;font-weight:600;margin:6px auto 10px;max-width:900px;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+.hero-call{font-family:'Oswald';text-transform:uppercase;color:#fff;font-size:26px;font-weight:600;margin:8px 0 0;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.hero-phone{margin:2px 0 0}
+.hero-phone a{font-family:'Oswald';font-size:44px;font-weight:700;color:var(--red);text-decoration:none;text-shadow:0 2px 0 rgba(255,255,255,.8)}
+.trust-strip{background:var(--blue);color:#fff}
+.trust-in{display:flex;justify-content:center;align-items:center;gap:26px;flex-wrap:wrap;padding-top:13px;padding-bottom:13px}
+.trust-in p{margin:0;font-family:'Oswald';text-transform:uppercase;letter-spacing:.5px;font-size:17px}
+/* content */
 main .content,main .reviews,main .cta{max-width:1120px;margin:0 auto;padding:50px 40px}
 main .content{padding-top:34px;padding-bottom:10px}
-main .content h2{font-size:35px;font-weight:600;margin:34px 0 12px}
-main .content h3{font-size:22px;margin:22px 0 8px}
-.page-img{display:block;margin:26px auto 6px;border-radius:6px;width:100%;max-height:440px;object-fit:cover}
-.cta{background:var(--light);border-radius:0;max-width:none;padding-left:0;padding-right:0}
+main .content h2,main .reviews h2{font-size:35px;font-weight:600;margin:34px 0 12px;color:var(--red)}
+main .content h3{font-size:22px;margin:22px 0 8px;color:var(--navy);border-left:4px solid var(--red);padding-left:10px}
+main .content h2.red{color:var(--red)}
+.page-img{display:block;width:auto;max-width:min(760px,100%);height:auto;object-fit:contain;margin:26px auto;border-radius:4px}
+.img-right{float:right;width:300px;max-width:45%;height:auto;margin:6px 0 18px 26px;border-radius:4px}
+.navy-band{background:var(--navy);color:#fff;max-width:none;margin:30px -40px;padding:28px 40px;overflow:hidden}
+.navy-band h2{color:#fff!important}
+.navy-band .band-img{float:left;width:260px;max-width:40%;height:auto;margin:4px 26px 10px 0;border-radius:4px}
+.two-col{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:start;margin:10px 0}
+.two-col .col-img{width:100%;height:auto;border-radius:4px}
+.cta{background:var(--light);max-width:none;padding-left:0;padding-right:0}
 .cta>*{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:40px;padding-right:40px}
+.cta h2{color:var(--navy);font-size:35px}
 .cta.top{background:#fff;text-align:center;padding:26px 40px 6px}
 .cta.top p{font-size:18px}
 .reviews{background:var(--light);max-width:none}
 .reviews>*{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:40px;padding-right:40px}
-.reviews h2{font-size:35px}
 .svc-grid{columns:2;list-style:none;padding:0}
 .svc-grid li{margin:0 0 12px;font-family:'Oswald';text-transform:uppercase;font-size:18px}
 .content.alt{background:var(--light);max-width:none}
 .content.alt>*{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:40px;padding-right:40px}
-/* HappyForms #59 duplicate — placeholder component styles (live: red pill #ed1c24, hover #506bb7) */
-.hf-form-wrap{background:#fff;border:1px solid #d7dce8;padding:28px;max-width:680px;margin:18px auto}
-.hf-field{margin-bottom:16px}.hf-field label{display:block;font-weight:600;margin-bottom:5px;color:var(--navy)}
-.hf-field input,.hf-field textarea{width:100%;padding:12px;border:1px solid #b9c2d6;font:inherit;background:#fff}
-.hf-submit{background:#ed1c24;color:#fff;border:none;border-radius:999px;padding:14px 44px;font-family:'Oswald';font-weight:600;font-size:17px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+/* homepage sections (live layouts) */
+.svc-section{background:linear-gradient(180deg,var(--navy) 0 52%,var(--red) 52% 100%);padding:48px 0 56px}
+.svc-section h2{color:#fff;text-align:center;font-size:38px;margin:0 0 30px}
+.svc-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.svc-card{background:#fff;padding:26px 20px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.svc-icon{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--light)}
+.svc-card h3{color:var(--red);font-size:21px;margin:14px 0 8px}
+.svc-card h3 a{color:var(--red);text-decoration:none}
+.svc-card p{margin:0;font-size:.95rem}
+.why-section{background:var(--grey);padding:50px 0}
+.why-section h2{color:var(--red);text-align:center;font-size:38px;margin:0 0 30px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.why-item{background:#fff;padding:20px 22px 14px;position:relative}
+.why-item::before{content:"\2713";display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;margin-bottom:10px}
+.why-item h3{color:var(--navy);margin:0 0 6px;font-size:20px}
+.why-item p{margin:0 0 8px}
+.why-logo{display:block;height:92px;width:auto;margin:34px auto 0}
+.quality-section{padding:56px 0}
+.quality-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+.quality-img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.quality-panel{background:var(--navy);color:#fff;padding:38px 40px;margin-left:-46px;align-self:center;box-shadow:0 8px 24px rgba(45,57,125,.35)}
+.quality-panel h2{color:#fff;margin-top:0;font-size:32px}
+.faq-teaser{padding:10px 0 50px}
+.faq-grid{display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:center}
+.faq-grid h2{color:var(--red);font-size:34px}
+.faq-img{width:100%;height:auto;border-radius:4px}
+.cta-band{background:var(--navy);color:#fff;text-align:center;padding:44px 0}
+.cta-band p{font-size:22px;max-width:860px;margin:0 auto 14px}
+.cta-band u{text-decoration:underline}
+/* contact page (live layout) */
+.contact-grid{display:grid;grid-template-columns:1fr 320px;gap:44px;align-items:start}
+.contact-info h3{color:var(--red);font-size:20px;margin:20px 0 4px;text-transform:uppercase}
+.contact-info p{margin:0 0 6px}
+.contact-logo{height:96px;width:auto}
+.contact-emerg{font-weight:600;color:var(--navy)}
+.map-sec{line-height:0}
+.map-sec iframe{width:100%}
+/* HappyForms #59 duplicate — live style: light blue-grey section, pill fields,
+   two-column Email/Phone, red pill SUBMIT; honeypot display:none */
+.hf-form-wrap{background:#dfe7f2;padding:30px;max-width:720px;margin:18px auto}
+.hf-form{display:grid;gap:14px}
+.hf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hf-field input,.hf-field textarea{width:100%;padding:13px 20px;border:1px solid #b9c2d6;border-radius:999px;font:inherit;background:#fff}
+.hf-field textarea{border-radius:22px;resize:vertical}
+.hf-submit{justify-self:start;background:#ed1c24;color:#fff;border:none;border-radius:999px;padding:14px 46px;font-family:'Oswald';font-weight:600;font-size:17px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
 .hf-submit:hover{background:#506bb7}
-.site-footer{background:var(--navy);color:#fff;margin-top:60px}
-.foot-cols{display:flex;justify-content:space-between;gap:2.5rem;flex-wrap:wrap;padding-top:45px;padding-bottom:35px}
-.foot-cols>div{flex:1 1 280px}
-.site-footer a{color:#fff}
-.site-footer h3{color:#fff;font-size:20px}
-.site-footer ul{list-style:none;padding:0}.site-footer li{margin:7px 0}
-.foot-logo{height:74px;background:#fff;padding:6px}
-.blackbar{background:#000;color:#fff;text-align:center}
-.blackbar p{margin:0;padding:22px 0;font-size:.9rem}
-.blackbar a{color:#fff}
+.hf-honeypot{display:none!important}
+/* footer — live light grey */
+.site-footer{background:var(--grey);color:var(--ink);margin-top:60px;border-top:4px solid var(--navy)}
+.foot-top{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-top:36px}
+.foot-logo{height:76px;width:auto}
+.foot-brand p{margin:10px 0}
+.foot-nav{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;padding-top:14px}
+.foot-nav a{font-family:'Oswald';text-transform:uppercase;font-weight:600;color:var(--navy);text-decoration:none;font-size:17px}
+.foot-nav a:hover{color:var(--red)}
+.foot-services{border-top:1px solid #d8d8d8;margin-top:14px;padding-top:16px}
+.foot-services h3{color:var(--navy);font-size:18px;margin:0 0 6px}
+.foot-services p{margin:0 0 8px;font-size:.95rem}
+.foot-services .sep{color:#b5b5b5}
+.foot-areas{color:#555}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;border-top:1px solid #d8d8d8;margin-top:8px;padding:14px 0 20px}
+.foot-bottom p{margin:0;font-size:.85rem;color:#555;max-width:940px}
+.foot-fb{background:var(--navy)}
 @media(max-width:900px){.wrap{padding-left:20px;padding-right:20px}main .content,main .reviews,main .cta{padding-left:20px;padding-right:20px}
-.hero-in{padding:70px 20px 60px}.hero h1{font-size:34px}main .content h2{font-size:28px}.svc-grid{columns:1}
-ul.nav>li{margin:6px 8px}.logo img{height:58px}.topbar-in{justify-content:center;text-align:center}}
+.page-hero h1{font-size:36px}.home-hero h1{font-size:32px}.hero-phone a{font-size:34px}.hero-logo{height:120px}
+main .content h2{font-size:28px}.svc-cards{grid-template-columns:1fr 1fr}.why-grid{grid-template-columns:1fr}
+.quality-grid,.faq-grid,.contact-grid,.two-col{grid-template-columns:1fr}.quality-panel{margin-left:0}
+.img-right,.navy-band .band-img{float:none;max-width:100%;width:auto;margin:0 auto 14px;display:block}
+.navy-band{margin-left:-20px;margin-right:-20px;padding:24px 20px}
+.svc-grid{columns:1}ul.nav>li{margin:6px 8px}.logo img{height:58px}.topbar-in{justify-content:center;text-align:center}
+.hf-row{grid-template-columns:1fr}}

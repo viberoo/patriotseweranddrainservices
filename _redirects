@@ -1,1 +1,9 @@
-# No redirects needed: every original WordPress URL is served at its exact path.
+# Carried over from the live WordPress site (Code Snippets redirects audit, 2026-12-17):
+# review thumbs pages and author archives redirect to the homepage.
+/review-thumbs-up / 301
+/review-thumbs-up/ / 301
+/review-thumbs-down / 301
+/review-thumbs-down/ / 301
+/author/* / 301
+/author/ / 301
+/author / 301
