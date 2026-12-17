@@ -150,8 +150,9 @@ main .content h2{font-size:28px}.svc-cards{grid-template-columns:1fr 1fr}.why-gr
 .hf-row{grid-template-columns:1fr}}
 
 /* ===== FIX PASS 2 (2026-12-17) — live-fidelity round 2 ===== */
-/* pale washed flag like live's video treatment (image also pre-treated) */
-.home-hero{background-image:linear-gradient(rgba(255,255,255,.30),rgba(255,255,255,.30)),url('/assets/img/hero-flag.jpg')}
+/* hero fallback background = raw flag frame; the wash now comes solely from
+   the .hero-wash grey layer (fix pass 5), so no white gradient here */
+.home-hero{background-image:url('/assets/img/hero-flag.jpg')}
 /* photo heroes — every live inner page uses one (exact live image + overlay) */
 .photo-hero{padding:250px 0 75px;background-size:cover;background-position:center 50%;background-repeat:no-repeat;text-align:left}
 .photo-hero .crumbs{margin:0 0 10px;color:#fff;font-size:.95rem}
@@ -246,11 +247,15 @@ main .content h2.navy-h{color:var(--navy)}
 .contact-info .ci-box .ci-icon{flex:none;display:flex}
 .contact-info .ci-box .ci-text h3{margin:0 0 4px}
 .contact-info .ci-box .ci-text p{margin:0}
-/* Fix pass 4, item 2: homepage hero video layer — compressed 720p loop plays
-   over the pale flag poster/background (same washed treatment: the video sits
-   at 70% opacity over the pale-treated flag still, which is also its poster,
-   so first paint is unchanged). Content stays above the video layer. */
+/* Fix pass 5: live's pale hero look is NOT in the video file — it is a 65%
+   light-grey layer (background-color: rgba(209,209,209,0.65) on live's
+   full-size hero content div #div_block-9-23) over the plain vivid video.
+   Replicated here: video at full opacity (z-index 0), .hero-wash grey layer
+   over the whole hero (z-index 1), hero content above it (z-index 2, text
+   itself not washed). Reduced-motion keeps the poster/background, which the
+   same grey layer washes. */
 .home-hero{position:relative;overflow:hidden}
-.home-hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;z-index:0}
-.home-hero .hero-center{position:relative;z-index:1}
+.home-hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.home-hero .hero-wash{position:absolute;inset:0;background-color:rgba(209,209,209,.65);z-index:1}
+.home-hero .hero-center{position:relative;z-index:2}
 @media (prefers-reduced-motion: reduce){.home-hero .hero-video{display:none}}
