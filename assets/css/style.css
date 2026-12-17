@@ -246,3 +246,11 @@ main .content h2.navy-h{color:var(--navy)}
 .contact-info .ci-box .ci-icon{flex:none;display:flex}
 .contact-info .ci-box .ci-text h3{margin:0 0 4px}
 .contact-info .ci-box .ci-text p{margin:0}
+/* Fix pass 4, item 2: homepage hero video layer — compressed 720p loop plays
+   over the pale flag poster/background (same washed treatment: the video sits
+   at 70% opacity over the pale-treated flag still, which is also its poster,
+   so first paint is unchanged). Content stays above the video layer. */
+.home-hero{position:relative;overflow:hidden}
+.home-hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;z-index:0}
+.home-hero .hero-center{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){.home-hero .hero-video{display:none}}
