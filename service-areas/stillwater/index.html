@@ -114,42 +114,70 @@
 <p>Call Patriot Sewer &amp; Drain Services, Inc. at <a href="tel:+14053778500">(405) 377-8500</a> for a free estimate, or send the form below and we will get back to you.</p>
 <p><a class="btn-red" href="tel:+14053778500">Call (405) 377-8500</a></p>
 <!-- ============================================================
-     CONTACT FORM PLACEHOLDER — HappyForms form #59 duplicate
-     (visible order like live: Name / Email+Phone / Address / Message;
-     red pill SUBMIT #ed1c24, hover #506bb7; honeypot hidden)
-     SWAP POINT: a GoHighLevel form embed will REPLACE everything
-     between the FORM-PLACEHOLDER-START and FORM-PLACEHOLDER-END
-     markers. Do not edit page content to swap — only this block.
-     Until the swap, submit opens a mailto draft to the business
-     and lands the visitor on /thank-you/.
+     CONTACT FORM — GoHighLevel "Website Contact Form" embed
+     (form ID VqKYDx9pHDrkXbwimID9; swapped in 2026-12-17, replacing
+     the HappyForms #59 placeholder — see GHL-FORM-EMBED.md).
+     Standard HighLevel inline embed: iframe on the location's
+     white-label widget domain + form_embed.js auto-resize.
+     The form shows an on-page thank-you (no redirect), so the
+     listener below watches the iframe's postMessage traffic and
+     pushes {event:'ghl_form_submit'} to the dataLayer on a genuine
+     submission, for GTM / Google Ads conversion tracking.
      ============================================================ -->
-<!-- FORM-PLACEHOLDER-START -->
-<div class="hf-form-wrap" id="contact-form">
-<form class="hf-form" id="patriot-contact-form" novalidate>
-  <div class="hf-field hf-full"><label class="sr-only" for="hf-name">Name</label><input id="hf-name" name="single_line_text_1" type="text" placeholder="Name" autocomplete="name"></div>
-  <div class="hf-row">
-    <div class="hf-field"><label class="sr-only" for="hf-email">Email</label><input id="hf-email" name="email_2" type="email" placeholder="Email" autocomplete="email"></div>
-    <div class="hf-field"><label class="sr-only" for="hf-phone">Phone Number</label><input id="hf-phone" name="phone_3" type="tel" placeholder="Phone Number" autocomplete="tel"></div>
-  </div>
-  <div class="hf-field hf-full"><label class="sr-only" for="hf-address">Address</label><input id="hf-address" name="single_line_text_5" type="text" placeholder="Address" autocomplete="street-address"></div>
-  <div class="hf-field hf-full"><label class="sr-only" for="hf-message">Message / Inquiries</label><textarea id="hf-message" name="multi_line_text_4" rows="5" placeholder="Message / Inquiries"></textarea></div>
-  <div class="hf-honeypot" style="display:none" aria-hidden="true"><label>Leave this field blank<input type="text" name="single_line_text" tabindex="-1" autocomplete="off"></label></div>
-  <button class="hf-submit" type="submit">SUBMIT</button>
-</form>
+<div class="ghl-form-wrap" id="contact-form">
+<iframe
+    src="https://lc.patriotseweranddrainservices.com/widget/form/VqKYDx9pHDrkXbwimID9"
+    style="width:100%;height:100%;border:none;border-radius:3px"
+    id="inline-VqKYDx9pHDrkXbwimID9"
+    data-layout="{'id':'INLINE'}"
+    data-trigger-type="alwaysShow"
+    data-trigger-value=""
+    data-activation-type="alwaysActivated"
+    data-activation-value=""
+    data-deactivation-type="neverDeactivate"
+    data-deactivation-value=""
+    data-form-name="Website Contact Form"
+    data-height="720"
+    data-layout-iframe-id="inline-VqKYDx9pHDrkXbwimID9"
+    data-form-id="VqKYDx9pHDrkXbwimID9"
+    title="Website Contact Form">
+</iframe>
 </div>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
 <script>
-document.getElementById('patriot-contact-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var v = function (id) { return document.getElementById(id).value.trim(); };
-  var body = 'Name: ' + v('hf-name') + '\nEmail: ' + v('hf-email') + '\nPhone Number: ' + v('hf-phone') +
-             '\nAddress: ' + v('hf-address') + '\n\nMessage / Inquiries:\n' + v('hf-message');
-  window.location.href = 'mailto:info@patriotseweranddrainservices.com?subject=' +
-    encodeURIComponent('Website Contact — ' + (v('hf-name') || 'New Inquiry')) + '&body=' + encodeURIComponent(body);
-  setTimeout(function () { window.location.href = '/thank-you/'; }, 600);
-});
+(function () {
+  var FORM_ID = 'VqKYDx9pHDrkXbwimID9';
+  var fired = false;
+  function allowedOrigin(origin) {
+    var host = '';
+    try { host = new URL(origin).hostname; } catch (e) { return false; }
+    return host === 'lc.patriotseweranddrainservices.com' ||
+      /(^|\.)(leadconnectorhq\.com|msgsndr\.com|gohighlevel\.com)$/.test(host);
+  }
+  window.addEventListener('message', function (event) {
+    if (fired || !Array.isArray(event.data)) return;
+    if (!allowedOrigin(event.origin)) return;
+    // On a successful submit the GHL form iframe posts
+    // ["set-sticky-contacts", key, "{contact JSON}", locationId, fingerprint]
+    // to the parent. Only the copy carrying the contact JSON is the submit
+    // signal; load/height messages (iframeLoaded, highlevel.setHeight, ...)
+    // and JSON-less set-sticky-contacts copies are ignored.
+    if (event.data[0] !== 'set-sticky-contacts') return;
+    if (typeof event.data[2] !== 'string' || event.data[2].charAt(0) !== '{') return;
+    var frames = document.getElementsByTagName('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      if (frames[i].contentWindow === event.source &&
+          frames[i].src.indexOf('/form/' + FORM_ID) > -1) {
+        fired = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'ghl_form_submit', form_id: FORM_ID });
+        return;
+      }
+    }
+  });
+})();
 </script>
-<!-- FORM-PLACEHOLDER-END -->
-<!-- ============ END CONTACT FORM PLACEHOLDER ============ -->
+<!-- ============ END CONTACT FORM (GHL EMBED) ============ -->
 </section>
 
 </main>

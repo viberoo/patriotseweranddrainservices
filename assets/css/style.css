@@ -124,6 +124,12 @@ main .content h2.red{color:var(--red)}
 .hf-submit{justify-self:start;background:#ed1c24;color:#fff;border:none;border-radius:999px;padding:14px 46px;font-family:'Oswald';font-weight:600;font-size:17px;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
 .hf-submit:hover{background:#506bb7}
 .hf-honeypot{display:none!important}
+
+/* GoHighLevel "Website Contact Form" embed — replaced the HappyForms #59
+   duplicate 2026-12-17; same band treatment as .hf-form-wrap */
+.ghl-form-wrap{background:#dfe7f2;padding:30px;max-width:720px;margin:18px auto}
+.ghl-form-wrap iframe{width:100%;border:0;display:block;background:#fff;border-radius:3px}
+.contact-sec .ghl-form-wrap{background:transparent;padding:0;max-width:none;margin:18px 0 0}
 /* footer — live light grey */
 .site-footer{background:var(--grey);color:var(--ink);margin-top:60px;border-top:4px solid var(--navy)}
 .foot-top{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-top:36px}
