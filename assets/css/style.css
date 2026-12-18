@@ -174,6 +174,10 @@ main .content h2{font-size:28px}.svc-cards{grid-template-columns:1fr 1fr}.why-gr
 .hero-residential{background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('/assets/img/residential-plumbing-services.jpg')}
 .hero-waterheater{background-image:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url('/assets/img/water-heater-installation.jpg')}
 .hero-stillwater{background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('/assets/img/Plumbers-Stillwater-OK.jpg')}
+/* standard service header (2026-12-18): one shared photo header for the six service pages --
+   plumber photo, navy gradient overlay, white crumbs/H1, red accent bar on the wrap */
+.hero-service{background-image:linear-gradient(90deg,rgba(45,57,125,.93) 0%,rgba(45,57,125,.8) 38%,rgba(45,57,125,.48) 68%,rgba(45,57,125,.25) 100%),url('/assets/img/patriot-service-header-plumber.jpg');background-position:center 25%;padding:118px 0 84px}
+.hero-service .wrap{border-left:10px solid var(--red)}
 /* Why Choose Patriot — live: plain two-column list on #ebeef7, red check
    circles at the LEFT of each item, centred logo (no cards) */
 .why-section{background:var(--light)}
@@ -215,6 +219,7 @@ main .content .contact-info h3{color:var(--red);border-left:none;padding-left:0}
 .contact-info h3 .ci-icon{display:inline-flex;vertical-align:-3px;margin-right:8px}
 @media(max-width:900px){
 .photo-hero{padding:120px 0 50px}.photo-hero h1{font-size:36px}
+.hero-service{padding:64px 0 52px}
 .why-grid{grid-template-columns:1fr}
 .quality-grid{flex-direction:column;gap:22px}.quality-img{max-width:100%;margin-right:0}.quality-panel{padding:34px 26px}
 .cta-band-in{flex-direction:column;align-items:flex-start}
