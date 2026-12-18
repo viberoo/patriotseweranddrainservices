@@ -167,7 +167,7 @@ main .content h2{font-size:28px}.svc-cards{grid-template-columns:1fr 1fr}.why-gr
 .photo-hero h1{color:#fff;font-size:55px;font-weight:600;margin:0;text-align:left}
 .photo-hero.right .crumbs,.photo-hero.right h1{text-align:right}
 .hero-about{background-image:url('/assets/img/patriot-members-group-photo-hero-img.jpg');background-position:center 30%}
-.hero-faqs{background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url('/assets/img/patriot-sewer-drain-FAQ.webp')}
+.hero-faqs{background-image:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url('/assets/img/faq-hero-plumber.jpg')}
 .hero-contact{background-image:linear-gradient(rgba(0,0,0,.11),rgba(0,0,0,.11)),url('/assets/img/patriot-plumbing-drain-sewer-service-contact.jpg')}
 .hero-services{background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('/assets/img/patriot-services-plumbing-sewer-drain.jpg')}
 .hero-areas{background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('/assets/img/patriot-services-plumbing-sewer-drain.jpg')}
