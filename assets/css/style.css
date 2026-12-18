@@ -390,8 +390,8 @@ ul.nav>li>a.callbtn{display:inline-block;margin:10px 6px;padding:12px 22px}
    #ebeef7 background, navy breadcrumbs + H1 on the left, the same
    transparent plumber cutout standing at the right — no button, no
    intro copy. Replaces the photo hero of commit 9067ad0, which the
-   user redirected after review; .hero-faqs is retired and
-   faq-hero-plumber.jpg stays in the repo unreferenced. */
+   user redirected after review; .hero-faqs is retired and its
+   photo was removed from the site entirely (2026-12-18). */
 .faq-hero{background:var(--light);padding:40px 0 0;overflow:hidden}
 .faq-hero-grid{display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:end}
 .faq-hero-text{padding-bottom:48px}
