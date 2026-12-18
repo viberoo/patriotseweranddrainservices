@@ -167,7 +167,6 @@ main .content h2{font-size:28px}.svc-cards{grid-template-columns:1fr 1fr}.why-gr
 .photo-hero h1{color:#fff;font-size:55px;font-weight:600;margin:0;text-align:left}
 .photo-hero.right .crumbs,.photo-hero.right h1{text-align:right}
 .hero-about{background-image:url('/assets/img/patriot-members-group-photo-hero-img.jpg');background-position:center 30%}
-.hero-faqs{background-image:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),url('/assets/img/faq-hero-plumber.jpg')}
 .hero-contact{background-image:linear-gradient(rgba(0,0,0,.11),rgba(0,0,0,.11)),url('/assets/img/patriot-plumbing-drain-sewer-service-contact.jpg')}
 .hero-services{background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('/assets/img/patriot-services-plumbing-sewer-drain.jpg')}
 .hero-areas{background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('/assets/img/patriot-services-plumbing-sewer-drain.jpg')}
@@ -380,4 +379,26 @@ ul.nav .drop,ul.nav .has-drop:hover .drop,ul.nav .has-drop:focus-within .drop{di
 ul.nav .has-drop.open .drop{display:block;position:static;flex-basis:100%;box-shadow:none;min-width:0;padding:0 0 8px 14px}
 ul.nav .drop li{padding:7px 6px}
 ul.nav>li>a.callbtn{display:inline-block;margin:10px 6px;padding:12px 22px}
+}
+/* ===== FAQ page header (2026-12-18) =====
+   Light band modelled on the homepage FAQ teaser (.faq-teaser): pale
+   #ebeef7 background, navy breadcrumbs + H1 on the left, the same
+   transparent plumber cutout standing at the right — no button, no
+   intro copy. Replaces the photo hero of commit 9067ad0, which the
+   user redirected after review; .hero-faqs is retired and
+   faq-hero-plumber.jpg stays in the repo unreferenced. */
+.faq-hero{background:var(--light);padding:40px 0 0;overflow:hidden}
+.faq-hero-grid{display:grid;grid-template-columns:1fr 300px;gap:30px;align-items:end}
+.faq-hero-text{padding-bottom:48px}
+.faq-hero .crumbs{margin:0 0 10px;color:var(--navy);font-size:.95rem}
+.faq-hero .crumbs a{color:var(--blue);text-decoration:none}
+.faq-hero .crumbs a:hover{text-decoration:underline}
+.faq-hero h1{color:var(--navy);font-size:52px;font-weight:600;margin:0;text-align:left}
+.faq-hero-img{display:block;height:330px;width:auto;max-width:100%;justify-self:center}
+@media(max-width:900px){
+.faq-hero{padding-top:32px}
+.faq-hero-grid{grid-template-columns:1fr;gap:6px}
+.faq-hero-text{padding-bottom:6px}
+.faq-hero h1{font-size:36px}
+.faq-hero-img{height:250px}
 }
