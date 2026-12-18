@@ -341,3 +341,10 @@ ul.nav>li:has(>a.callbtn:active){transform:translateY(1px)}
   .btn-red:hover,.btn-white:hover,.callbtn:hover,.hf-submit:hover,
   .btn-red:active,.btn-white:active,.callbtn:active,.hf-submit:active,
   ul.nav>li:has(>a.callbtn:hover),ul.nav>li:has(>a.callbtn:active){transform:none}}
+
+/* service-area Leaflet map (replaces Google embed) */
+.map-sec{padding:6px 0 36px}
+.map-caption{font-size:20px;font-weight:600;color:var(--navy);text-align:center;margin:22px auto 16px;line-height:1.45}
+.service-map{width:100%;height:440px;line-height:1.4;border:1px solid #dfe3f2;background:#eef1f7;z-index:0}
+.map-fallback{padding:26px 20px;text-align:center;color:var(--navy);font-weight:600;font-size:18px}
+@media(max-width:700px){.service-map{height:340px}.map-caption{font-size:18px}}

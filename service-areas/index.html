@@ -21,6 +21,7 @@
 <link href="https://fonts.googleapis.com/css?family=Inter:100,200,300,400,500,600,700,800,900|Oswald:100,200,300,400,500,600,700,800,900" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/img/patriot-services-plumbing-sewer-drain.jpg">
 <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TB2HJXSB');</script>
 <!-- Google tag (gtag.js) GT-NGKV85J7 / AW-18398876302 -->
@@ -76,7 +77,29 @@
 <li>West Point</li>
 </ul>
 <p>From Stillwater to the smallest town on the map, we treat our customers like family and do every job right the first time. For plumbing help anywhere in our service area &mdash; day or night &mdash; call <a href="tel:+14053778500">(405) 377-8500</a> for your free estimate.</p></section>
-<section class="map-sec"><iframe title="Map of the Patriot Sewer &amp; Drain Services service area &mdash; Stillwater, OK and surrounding communities" src="https://maps.google.com/maps?q=Stillwater,%20OK&amp;t=&amp;z=10&amp;ie=UTF8&amp;iwloc=&amp;output=embed" width="100%" height="500" style="border:0" loading="lazy"></iframe></section>
+<section class="map-sec"><div class="wrap">
+<p class="map-caption">All communities within the circle are serviced by Patriot Sewer &amp; Drain Services, Inc.</p>
+<div id="service-map" class="service-map" role="img" aria-label="Map of the Patriot Sewer &amp; Drain Services service area, centred on Stillwater, Oklahoma, with a circle covering all communities Patriot serves"></div>
+<noscript><p class="map-caption">Patriot Sewer &amp; Drain Services, Inc. is based at 319 E Harned Ave, Stillwater, OK 74075 and serves the communities listed above.</p></noscript>
+</div></section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+var el=document.getElementById('service-map');
+if(!el){return;}
+if(typeof L==='undefined'){el.innerHTML='<p class="map-fallback">Patriot Sewer &amp; Drain Services, Inc. serves Stillwater and the surrounding communities listed above, out to Mulhall, Cushing and Yale.</p>';return;}
+var center=[36.154789,-97.054229];
+var map=L.map('service-map',{scrollWheelZoom:false});
+map.on('focus',function(){map.scrollWheelZoom.enable();});
+map.on('blur',function(){map.scrollWheelZoom.disable();});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+var circle=L.circle(center,{radius:34842,color:'#ed1c24',weight:3,fillColor:'#ed1c24',fillOpacity:0.12}).addTo(map);
+var towns=[['Perkins',35.97394,-97.03364],['Cushing',35.97969,-96.76091],['Yale',36.11564,-96.69904],['Glencoe',36.22866,-96.92559],['Morrison',36.29495,-97.01732],['Orlando',36.14831,-97.37809],['Ingalls',36.10172,-96.88142],['Ripley',36.01784,-96.90558],['Pawnee',36.3379,-96.80619],['Mulhall',36.06477,-97.40699],['Mehan',36.04506,-96.94253],['Sumner',36.31893,-97.12143],['Yost',36.20088,-97.01143],['West Point',36.18839,-96.8542]];
+towns.forEach(function(t){L.circleMarker([t[1],t[2]],{radius:5,color:'#ed1c24',weight:2,fillColor:'#ffffff',fillOpacity:1}).addTo(map).bindTooltip(t[0],{direction:'top',offset:[0,-6]});});
+L.marker(center).addTo(map).bindPopup('<strong>Patriot Sewer &amp; Drain Services, Inc.</strong><br>319 E Harned Ave, Stillwater, OK 74075').bindTooltip('Patriot Sewer &amp; Drain Services, Inc. — Stillwater',{direction:'top',offset:[0,-28]});
+map.fitBounds(circle.getBounds(),{padding:[12,12]});
+})();
+</script>
 
 </main>
 <footer class="site-footer"><div class="wrap">
